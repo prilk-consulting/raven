@@ -5,7 +5,10 @@ from typing import Any, Callable
 import frappe
 
 # Import the SDK directly - no fallback needed
-from agents import FunctionTool
+try:
+	from agents import FunctionTool
+except ImportError:  # Prilk fork: openai-agents is not installed.
+	FunctionTool = None
 from frappe import client
 
 

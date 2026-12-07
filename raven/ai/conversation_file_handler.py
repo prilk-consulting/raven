@@ -4,7 +4,10 @@ Handler for files uploaded during conversations
 
 import frappe
 import pypdf
-from agents import FunctionTool
+try:
+	from agents import FunctionTool
+except ImportError:  # Prilk fork: openai-agents is not installed.
+	FunctionTool = None
 
 
 class ConversationFileHandler:

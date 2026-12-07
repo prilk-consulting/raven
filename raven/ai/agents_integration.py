@@ -11,21 +11,24 @@ import frappe
 import openai
 
 # Import agents SDK - the package is called 'agents' not 'openai_agents'
-from agents import (
-	Agent,
-	CodeInterpreterTool,
-	ComputerTool,
-	FileSearchTool,
-	HostedMCPTool,
-	ImageGenerationTool,
-	LocalShellTool,
-	ModelSettings,
-	OpenAIProvider,
-	Runner,
-	Tool,
-	WebSearchTool,
-	function_tool,
-)
+try:
+	from agents import (
+		Agent,
+		CodeInterpreterTool,
+		ComputerTool,
+		FileSearchTool,
+		HostedMCPTool,
+		ImageGenerationTool,
+		LocalShellTool,
+		ModelSettings,
+		OpenAIProvider,
+		Runner,
+		Tool,
+		WebSearchTool,
+		function_tool,
+	)
+except ImportError:  # Prilk fork: openai-agents conflicts with Frappe develop; AI agents are unavailable.
+	Agent = CodeInterpreterTool = ComputerTool = FileSearchTool = HostedMCPTool = ImageGenerationTool = LocalShellTool = ModelSettings = OpenAIProvider = Runner = Tool = WebSearchTool = function_tool = None
 from frappe import _
 from openai import AsyncOpenAI
 
